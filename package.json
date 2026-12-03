@@ -16,9 +16,9 @@
     "icon": "icon.png",
     "publisher": "jbro",
     "license": "Unlicense",
-    "version": "0.2.98",
+    "version": "0.2.99",
     "engines": {
-        "vscode": "^1.148.0"
+        "vscode": "^1.149.0"
     },
     "categories": [
         "Keymaps"
@@ -846,11 +846,6 @@
                 "key": "ctrl+shift+l",
                 "command": "-addCursorsAtSearchResults",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (fileMatchOrMatchFocus && searchViewletVisible)"
-            },
-            {
-                "key": "ctrl+shift+space",
-                "command": "-agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
             {
                 "key": "ctrl+shift+space",
@@ -1728,6 +1723,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "ctrl+shift+alt+m",
+                "command": "-workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+c",
                 "command": "-workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatFindWidgetVisible)"
@@ -1775,7 +1775,7 @@
             {
                 "key": "ctrl+k f",
                 "command": "-workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "ctrl+w",
@@ -1826,6 +1826,11 @@
                 "key": "ctrl+alt+v",
                 "command": "-workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "ctrl+k =",
+                "command": "-workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "ctrl+k p",
@@ -2591,11 +2596,6 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (workbench.panel.markers.view.active)"
             },
             {
-                "key": "escape",
-                "command": "-workbench.actions.workbench.panel.output.clearFilterText",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (outputFilterFocus)"
-            },
-            {
                 "key": "ctrl+shift+y",
                 "command": "-workbench.debug.action.toggleRepl",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (workbench.panel.repl.view.active)"
@@ -2678,12 +2678,12 @@
             {
                 "key": "ctrl+y",
                 "command": "-chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+n",
                 "command": "-chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+f",
@@ -2748,7 +2748,7 @@
             {
                 "key": "ctrl+n",
                 "command": "-workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "ctrl+alt+enter",
@@ -2828,17 +2828,17 @@
             {
                 "key": "ctrl+shift+y",
                 "command": "-chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+y",
                 "command": "-chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+shift+n",
                 "command": "-chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+delete",
@@ -3049,9 +3049,19 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "ctrl+f",
+                "command": "-pdfPreview.find",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+k ctrl+n",
                 "command": "-git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "f3",
+                "command": "-pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+k ctrl+r",
@@ -3064,6 +3074,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+f3",
+                "command": "-pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+shift+v",
                 "command": "-markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -3072,6 +3087,11 @@
                 "key": "ctrl+b",
                 "command": "-markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
+            },
+            {
+                "key": "ctrl+shift+o",
+                "command": "-pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
@@ -4356,11 +4376,6 @@
             },
             {
                 "key": "shift+cmd+space",
-                "command": "-agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
-            },
-            {
-                "key": "shift+cmd+space",
                 "command": "-agentsVoice.startVoiceInChat",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
@@ -5410,6 +5425,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "shift+alt+cmd+m",
+                "command": "-workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+cmd+c",
                 "command": "-workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatFindWidgetVisible)"
@@ -5457,7 +5477,7 @@
             {
                 "key": "cmd+k f",
                 "command": "-workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "cmd+w",
@@ -5513,6 +5533,11 @@
                 "key": "alt+cmd+v",
                 "command": "-workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "cmd+k =",
+                "command": "-workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "cmd+k p",
@@ -6445,12 +6470,12 @@
             {
                 "key": "cmd+y",
                 "command": "-chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "cmd+n",
                 "command": "-chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+f",
@@ -6525,7 +6550,7 @@
             {
                 "key": "cmd+n",
                 "command": "-workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "alt+cmd+enter",
@@ -6615,17 +6640,17 @@
             {
                 "key": "shift+cmd+y",
                 "command": "-chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+y",
                 "command": "-chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+cmd+n",
                 "command": "-chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+backspace",
@@ -6886,9 +6911,19 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "cmd+f",
+                "command": "-pdfPreview.find",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "cmd+k cmd+n",
                 "command": "-git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "cmd+g",
+                "command": "-pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "cmd+k cmd+r",
@@ -6901,6 +6936,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+cmd+g",
+                "command": "-pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "shift+cmd+v",
                 "command": "-markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -6909,6 +6949,11 @@
                 "key": "ctrl+b",
                 "command": "-markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "shift+cmd+o",
+                "command": "-pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
@@ -7364,6 +7409,11 @@
                 "key": "ctrl+up",
                 "command": "-chat.action.focus",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus)"
+            },
+            {
+                "key": "escape",
+                "command": "-chat.models.action.clearSearchResults",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (inModelsEditor && inModelsSearch)"
             },
             {
                 "key": "ctrl+u",
@@ -8024,11 +8074,6 @@
                 "key": "ctrl+shift+l",
                 "command": "-addCursorsAtSearchResults",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (fileMatchOrMatchFocus && searchViewletVisible)"
-            },
-            {
-                "key": "ctrl+shift+space",
-                "command": "-agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
             {
                 "key": "ctrl+shift+space",
@@ -8896,6 +8941,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "ctrl+shift+alt+m",
+                "command": "-workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+c",
                 "command": "-workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatFindWidgetVisible)"
@@ -8948,7 +8998,7 @@
             {
                 "key": "ctrl+k f",
                 "command": "-workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "ctrl+w",
@@ -9009,6 +9059,11 @@
                 "key": "ctrl+alt+v",
                 "command": "-workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "ctrl+k =",
+                "command": "-workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "ctrl+k p",
@@ -9879,12 +9934,12 @@
             {
                 "key": "ctrl+y",
                 "command": "-chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+n",
                 "command": "-chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+f",
@@ -9949,7 +10004,7 @@
             {
                 "key": "ctrl+n",
                 "command": "-workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "ctrl+alt+enter",
@@ -10029,17 +10084,17 @@
             {
                 "key": "ctrl+shift+y",
                 "command": "-chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+y",
                 "command": "-chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+shift+n",
                 "command": "-chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+delete",
@@ -10260,9 +10315,19 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "ctrl+f",
+                "command": "-pdfPreview.find",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+k ctrl+n",
                 "command": "-git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "f3",
+                "command": "-pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+k ctrl+r",
@@ -10275,6 +10340,11 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+f3",
+                "command": "-pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+shift+v",
                 "command": "-markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -10283,6 +10353,11 @@
                 "key": "ctrl+b",
                 "command": "-markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
+            },
+            {
+                "key": "ctrl+shift+o",
+                "command": "-pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
@@ -11371,11 +11446,6 @@
             },
             {
                 "key": "ctrl+shift+space",
-                "command": "agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
-            },
-            {
-                "key": "ctrl+shift+space",
                 "command": "agentsVoice.startVoiceInChat",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
@@ -12250,6 +12320,11 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "ctrl+shift+alt+m",
+                "command": "workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+c",
                 "command": "workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (chatFindWidgetVisible)"
@@ -12297,7 +12372,7 @@
             {
                 "key": "ctrl+k f",
                 "command": "workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "ctrl+w",
@@ -12348,6 +12423,11 @@
                 "key": "ctrl+alt+v",
                 "command": "workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "ctrl+k =",
+                "command": "workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "ctrl+k p",
@@ -13113,11 +13193,6 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (workbench.panel.markers.view.active)"
             },
             {
-                "key": "escape",
-                "command": "workbench.actions.workbench.panel.output.clearFilterText",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (outputFilterFocus)"
-            },
-            {
                 "key": "ctrl+shift+y",
                 "command": "workbench.debug.action.toggleRepl",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (workbench.panel.repl.view.active)"
@@ -13200,12 +13275,12 @@
             {
                 "key": "ctrl+y",
                 "command": "chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+n",
                 "command": "chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+f",
@@ -13270,7 +13345,7 @@
             {
                 "key": "ctrl+n",
                 "command": "workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "ctrl+alt+enter",
@@ -13350,17 +13425,17 @@
             {
                 "key": "ctrl+shift+y",
                 "command": "chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+y",
                 "command": "chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+shift+n",
                 "command": "chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+delete",
@@ -13571,9 +13646,19 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "ctrl+f",
+                "command": "pdfPreview.find",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+k ctrl+n",
                 "command": "git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "f3",
+                "command": "pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+k ctrl+r",
@@ -13586,6 +13671,11 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+f3",
+                "command": "pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+shift+v",
                 "command": "markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -13594,6 +13684,11 @@
                 "key": "ctrl+b",
                 "command": "markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+shift+o",
+                "command": "pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
@@ -14878,11 +14973,6 @@
             },
             {
                 "key": "shift+cmd+space",
-                "command": "agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
-            },
-            {
-                "key": "shift+cmd+space",
                 "command": "agentsVoice.startVoiceInChat",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton || chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !config.agents.voice.showButton && !(config.agents.voice.useBYOKVoiceModel =~ /\\S/) || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceEntitled && !config.agents.voice.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !chatSpeechToTextConfigured && config.agents.voice.useBYOKVoiceModel =~ /\\S/ || agentsVoiceEntitled && chatIsEnabled && config.agents.voice.enabled && inChatInput && !agentsVoiceConnected && !config.dictation.showButton && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
@@ -15932,6 +16022,11 @@
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "shift+alt+cmd+m",
+                "command": "workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+cmd+c",
                 "command": "workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (chatFindWidgetVisible)"
@@ -15979,7 +16074,7 @@
             {
                 "key": "cmd+k f",
                 "command": "workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "cmd+w",
@@ -16035,6 +16130,11 @@
                 "key": "alt+cmd+v",
                 "command": "workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "cmd+k =",
+                "command": "workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "cmd+k p",
@@ -16967,12 +17067,12 @@
             {
                 "key": "cmd+y",
                 "command": "chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "cmd+n",
                 "command": "chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+f",
@@ -17047,7 +17147,7 @@
             {
                 "key": "cmd+n",
                 "command": "workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "alt+cmd+enter",
@@ -17137,17 +17237,17 @@
             {
                 "key": "shift+cmd+y",
                 "command": "chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+y",
                 "command": "chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+cmd+n",
                 "command": "chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "alt+cmd+backspace",
@@ -17408,9 +17508,19 @@
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "cmd+f",
+                "command": "pdfPreview.find",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "cmd+k cmd+n",
                 "command": "git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "cmd+g",
+                "command": "pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "cmd+k cmd+r",
@@ -17423,6 +17533,11 @@
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+cmd+g",
+                "command": "pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "shift+cmd+v",
                 "command": "markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -17431,6 +17546,11 @@
                 "key": "ctrl+b",
                 "command": "markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "shift+cmd+o",
+                "command": "pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
@@ -17886,6 +18006,11 @@
                 "key": "ctrl+up",
                 "command": "chat.action.focus",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (inChatInput && isLinux && !quickChatHasFocus || inChatInput && isWindows && !quickChatHasFocus)"
+            },
+            {
+                "key": "escape",
+                "command": "chat.models.action.clearSearchResults",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (inModelsEditor && inModelsSearch)"
             },
             {
                 "key": "ctrl+u",
@@ -18546,11 +18671,6 @@
                 "key": "ctrl+shift+l",
                 "command": "addCursorsAtSearchResults",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (fileMatchOrMatchFocus && searchViewletVisible)"
-            },
-            {
-                "key": "ctrl+shift+space",
-                "command": "agentsVoice.pushToTalk",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (agentsVoiceEntitled && agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus || agentsVoiceWidgetFocused && chatIsEnabled && config.agents.voice.enabled && !inputFocus && config.agents.voice.useBYOKVoiceModel =~ /\\S/)"
             },
             {
                 "key": "ctrl+shift+space",
@@ -19418,6 +19538,11 @@
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inChatInput && voiceChatInProgress && scopedVoiceChatInProgress == 'view' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'editor' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'inline' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'quick' || inlineChatFocused && voiceChatInProgress && scopedVoiceChatInProgress == 'view')"
             },
             {
+                "key": "ctrl+shift+alt+m",
+                "command": "workbench.action.chat.toggleAgentsMode",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatAgentsModeActive || chatCanEnterAgentsMode && chatIsEnabled)"
+            },
+            {
                 "key": "alt+c",
                 "command": "workbench.action.chat.toggleFindCaseSensitive",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (chatFindWidgetVisible)"
@@ -19470,7 +19595,7 @@
             {
                 "key": "ctrl+k f",
                 "command": "workbench.action.closeFolder",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchState != 'empty')"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (emptyWorkspaceSupport && !isSessionsWindow && workbenchMode != 'agents' && workbenchState != 'empty')"
             },
             {
                 "key": "ctrl+w",
@@ -19531,6 +19656,11 @@
                 "key": "ctrl+alt+v",
                 "command": "workbench.action.editorDictation.start",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (editorDictation.inProgress && hasSpeechProvider && !editorReadonly || hasSpeechProvider && !editorReadonly && !speechToTextInProgress || chatIsEnabled && chatSpeechToTextConfigured && editorDictation.inProgress && !editorReadonly || chatIsEnabled && chatSpeechToTextConfigured && !editorReadonly && !speechToTextInProgress)"
+            },
+            {
+                "key": "ctrl+k =",
+                "command": "workbench.action.evenEditorWidths",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorPartMultipleEditorGroups)"
             },
             {
                 "key": "ctrl+k p",
@@ -20401,12 +20531,12 @@
             {
                 "key": "ctrl+y",
                 "command": "chatEditor.action.acceptHunk",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+n",
                 "command": "chatEditor.action.undoHunk",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.cursorInChangeRange && chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+f",
@@ -20471,7 +20601,7 @@
             {
                 "key": "ctrl+n",
                 "command": "workbench.action.chat.newChat",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatIsEnabled && chatViewNewChatsOpenInEditor && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && chatViewNewChatsOpenInEditor && inChat && !inChatEditor || chatIsEnabled && chatViewNewChatsOpenInEditor && chatLocation == 'panel' && focusedView == 'workbench.panel.chat.view.copilot' || chatIsEnabled && inChat && !inChatEditor && chatLocation == 'panel')"
             },
             {
                 "key": "ctrl+alt+enter",
@@ -20551,17 +20681,17 @@
             {
                 "key": "ctrl+shift+y",
                 "command": "chatEditor.action.accept",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+alt+y",
                 "command": "chatEditor.action.acceptAllEdits",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "ctrl+shift+n",
                 "command": "chatEditor.action.reject",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && focusedCustomEditorIsEditable && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookEditorFocused && !chatEdits.isCurrentlyBeingModified)"
             },
             {
                 "key": "shift+delete",
@@ -20782,9 +20912,19 @@
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (editorTextFocus && !operationInProgress && resourceScheme == 'file')"
             },
             {
+                "key": "ctrl+f",
+                "command": "pdfPreview.find",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+k ctrl+n",
                 "command": "git.unstageSelectedRanges",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git')"
+            },
+            {
+                "key": "f3",
+                "command": "pdfPreview.findNext",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+k ctrl+r",
@@ -20797,6 +20937,11 @@
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (editorFocus && !notebookEditorFocused && editorLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
             },
             {
+                "key": "shift+f3",
+                "command": "pdfPreview.findPrevious",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
+            },
+            {
                 "key": "ctrl+shift+v",
                 "command": "markdown.togglePreview",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (!terminalFocus && activeCustomEditorId == 'vscode.markdown.preview.editor' || editorFocus && !notebookEditorFocused && !terminalFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/)"
@@ -20805,6 +20950,11 @@
                 "key": "ctrl+b",
                 "command": "markdown.editor.cursorLeft",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+shift+o",
+                "command": "pdfPreview.goToSection",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
             },
             {
                 "key": "ctrl+f",
