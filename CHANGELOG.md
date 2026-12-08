@@ -424,3 +424,7 @@
 ## Release v0.2.99
 
 - Update keybindings for vscode 1.149.0
+
+## Release v0.2.100
+
+- Update keybindings for vscode 1.149.1
