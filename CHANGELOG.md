@@ -432,3 +432,7 @@
 ## Release v0.2.101
 
 - Update keybindings for vscode 1.150.0
+
+## Release v0.2.102
+
+- Update keybindings for vscode 1.151.0

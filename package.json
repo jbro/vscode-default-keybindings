@@ -16,9 +16,9 @@
     "icon": "icon.png",
     "publisher": "jbro",
     "license": "Unlicense",
-    "version": "0.2.101",
+    "version": "0.2.102",
     "engines": {
-        "vscode": "^1.150.0"
+        "vscode": "^1.151.0"
     },
     "categories": [
         "Keymaps"
@@ -3079,11 +3079,6 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
             },
             {
-                "key": "ctrl+shift+o",
-                "command": "-pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "-markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
@@ -3309,6 +3304,26 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
             },
             {
+                "key": "meta+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "meta+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
                 "key": "meta+e",
                 "command": "-markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
@@ -3342,6 +3357,16 @@
                 "key": "meta+enter",
                 "command": "-markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
+            },
+            {
+                "key": "meta+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (false)"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isLinux && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
                 "key": "ctrl+i",
@@ -6936,11 +6961,6 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
-                "key": "shift+cmd+o",
-                "command": "-pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "-markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
@@ -7176,6 +7196,26 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
+                "key": "cmd+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (false)"
+            },
+            {
+                "key": "cmd+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (false)"
+            },
+            {
                 "key": "cmd+e",
                 "command": "-markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
@@ -7209,6 +7249,16 @@
                 "key": "cmd+enter",
                 "command": "-markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "cmd+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isMac && (false)"
             },
             {
                 "key": "cmd+i",
@@ -10330,11 +10380,6 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
             },
             {
-                "key": "ctrl+shift+o",
-                "command": "-pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "-markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
@@ -10570,6 +10615,26 @@
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
             },
             {
+                "key": "win+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "-markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "win+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "-markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
                 "key": "win+e",
                 "command": "-markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
@@ -10603,6 +10668,16 @@
                 "key": "win+enter",
                 "command": "-markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
+            },
+            {
+                "key": "win+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (false)"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "-markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.removeOSKeybindings && isWindows && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
                 "key": "ctrl+i",
@@ -13651,11 +13726,6 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
             },
             {
-                "key": "ctrl+shift+o",
-                "command": "pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.linuxKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
@@ -13881,6 +13951,26 @@
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
             },
             {
+                "key": "meta+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "meta+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
                 "key": "meta+e",
                 "command": "markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
@@ -13914,6 +14004,16 @@
                 "key": "meta+enter",
                 "command": "markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
+            },
+            {
+                "key": "meta+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.linuxKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
                 "key": "ctrl+i",
@@ -17508,11 +17608,6 @@
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
-                "key": "shift+cmd+o",
-                "command": "pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.macOSKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
@@ -17748,6 +17843,26 @@
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
+                "key": "cmd+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (false)"
+            },
+            {
+                "key": "cmd+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (false)"
+            },
+            {
                 "key": "cmd+e",
                 "command": "markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
@@ -17781,6 +17896,16 @@
                 "key": "cmd+enter",
                 "command": "markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "cmd+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.macOSKeybindings && (false)"
             },
             {
                 "key": "cmd+i",
@@ -20902,11 +21027,6 @@
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
             },
             {
-                "key": "ctrl+shift+o",
-                "command": "pdfPreview.goToSection",
-                "when": "config.vscode-default-keybindings.windowsKeybindings && (editorAreaFocus && activeCustomEditorId == 'vscode.pdfPreview')"
-            },
-            {
                 "key": "ctrl+f",
                 "command": "markdown.editor.cursorRight",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
@@ -21142,6 +21262,26 @@
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
             },
             {
+                "key": "win+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+b",
+                "command": "markdown.editor.toggleBold",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
+                "key": "win+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+i",
+                "command": "markdown.editor.toggleItalic",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
+            },
+            {
                 "key": "win+e",
                 "command": "markdown.editor.toggleLocked",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
@@ -21175,6 +21315,16 @@
                 "key": "win+enter",
                 "command": "markdown.editor.insertParagraph",
                 "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
+            },
+            {
+                "key": "win+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (false)"
+            },
+            {
+                "key": "ctrl+.",
+                "command": "markdown.editor.openInsertMenu",
+                "when": "config.vscode-default-keybindings.windowsKeybindings && (markdownEditorFocus && activeCustomEditorId == 'vscode.markdown.editor')"
             },
             {
                 "key": "ctrl+i",
